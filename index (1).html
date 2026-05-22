@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Academy | Ranking 2026/1</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Sora', system-ui, sans-serif;
+  background: #070815;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  color: #e2e8f0;
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, 0.25), transparent 32rem),
+    radial-gradient(circle at top right, rgba(6, 182, 212, 0.18), transparent 30rem),
+    linear-gradient(135deg, #070815 0%, #0f172a 52%, #080a18 100%);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand,
+.header-actions,
+.section-head,
+.profile-head,
+.line,
+.team-title {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 0.9rem;
+}
+
+.brand-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1.1rem;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  box-shadow: 0 0 2rem rgba(99, 102, 241, 0.45);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+  background: linear-gradient(90deg, #c4b5fd, #67e8f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand p,
+.modal-card p {
+  margin: 0.15rem 0 0;
+  color: #64748b;
+  font-size: 0.78rem;
+}
+
+.header-actions {
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.semester,
+.ghost-btn,
+.connection-status {
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  color: #c4b5fd;
+  background: rgba(99, 102, 241, 0.12);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.connection-status.online {
+  color: #86efac;
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.connection-status.offline {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.ghost-btn {
+  cursor: pointer;
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 1rem 2rem 0;
+  background: rgba(2, 6, 23, 0.35);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0.85rem 0.85rem 0 0;
+  padding: 0.75rem 1.25rem;
+  background: transparent;
+  color: #64748b;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.tab:hover,
+.tab.active {
+  color: #c4b5fd;
+  background: rgba(99, 102, 241, 0.14);
+  border-bottom-color: #818cf8;
+}
+
+.content {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.section-head {
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-head.simple {
+  justify-content: flex-start;
+}
+
+.spacing-top {
+  margin-top: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  color: #818cf8;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+h2,
+.block-title {
+  margin: 0;
+  color: #f8fafc;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.filter {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  padding: 0.45rem 0.82rem;
+  color: #64748b;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+  color: var(--cat);
+  border-color: var(--cat);
+  background: color-mix(in srgb, var(--cat) 16%, transparent);
+}
+
+.ranking-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.rank-card,
+.member-card,
+.table-card,
+.history-card,
+.profile-card,
+.info-card,
+.award-card,
+.level-card {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.68);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.rank-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3rem auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.1rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.rank-card:hover,
+.member-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+.rank-card.top-1 {
+  border-color: rgba(251, 191, 36, 0.35);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(15, 23, 42, 0.75));
+}
+
+.rank-card.top-2 {
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.12), rgba(15, 23, 42, 0.75));
+}
+
+.rank-card.top-3 {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(15, 23, 42, 0.75));
+}
+
+.rank-number {
+  font-size: 1.2rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.avatar {
+  width: 2.9rem;
+  height: 2.9rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid;
+  border-radius: 0.95rem;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.78rem;
+  font-weight: 900;
+  flex: 0 0 auto;
+}
+
+.avatar.large {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.35rem;
+  font-size: 1.1rem;
+}
+
+.rank-info {
+  min-width: 0;
+}
+
+.rank-info strong,
+.member-card strong,
+.row-main strong,
+.history-row strong {
+  display: block;
+  color: #f1f5f9;
+  font-size: 0.95rem;
+}
+
+.line {
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.category-pill,
+.level-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.category-pill {
+  color: var(--cat);
+  border-color: color-mix(in srgb, var(--cat) 48%, transparent);
+  background: color-mix(in srgb, var(--cat) 16%, transparent);
+  padding: 0.28rem 0.48rem;
+}
+
+.level-pill {
+  color: var(--level);
+  border-color: color-mix(in srgb, var(--level) 48%, transparent);
+  background: color-mix(in srgb, var(--level) 16%, transparent);
+  padding: 0.33rem 0.55rem;
+}
+
+.progress {
+  height: 0.32rem;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.12);
+  margin-top: 0.65rem;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.points {
+  text-align: right;
+}
+
+.points strong,
+.profile-points strong,
+.info-card strong {
+  display: block;
+  color: #a5b4fc;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.points small,
+.profile-points small,
+.info-card small,
+.member-card small,
+.history-row small,
+.row-main small {
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.summary-grid,
+.award-grid,
+.level-grid,
+.stat-grid,
+.action-grid,
+.team-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.info-card {
+  border-radius: 1rem;
+  padding: 1.15rem;
+}
+
+.info-card span {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.award-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.award-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  padding: 1.55rem;
+  border-color: color-mix(in srgb, var(--award) 35%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--award) 14%, transparent), rgba(15, 23, 42, 0.8));
+}
+
+.award-glow {
+  position: absolute;
+  width: 8rem;
+  height: 8rem;
+  top: -3rem;
+  right: -3rem;
+  border-radius: 50%;
+  background: var(--award);
+  opacity: 0.12;
+  filter: blur(1.4rem);
+}
+
+.award-icon {
+  font-size: 2.35rem;
+  margin-bottom: 0.8rem;
+}
+
+.award-card p {
+  margin: 0 0 0.55rem;
+  color: var(--award);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.award-card h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 1.3rem;
+  letter-spacing: -0.04em;
+}
+
+.award-card strong {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--award);
+  font-size: 0.88rem;
+}
+
+.table-card,
+.history-card {
+  border-radius: 1.15rem;
+  overflow: hidden;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.table-row:last-child {
+  border-bottom: 0;
+}
+
+.row-icon {
+  font-size: 1.4rem;
+}
+
+.row-points {
+  color: #a5b4fc;
+  font-size: 1.3rem;
+}
+
+.level-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.level-card {
+  border-radius: 1rem;
+  padding: 1rem;
+  border-color: color-mix(in srgb, var(--level) 35%, transparent);
+  background: color-mix(in srgb, var(--level) 10%, rgba(15, 23, 42, 0.7));
+}
+
+.level-card span {
+  font-size: 1.7rem;
+}
+
+.level-card strong {
+  display: block;
+  margin: 0.55rem 0 0.25rem;
+  color: var(--level);
+}
+
+.level-card small {
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.back-btn {
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.8rem;
+  padding: 0.62rem 0.9rem;
+  margin-bottom: 1rem;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.55);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.profile-card {
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-head {
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.profile-title {
+  flex: 1;
+}
+
+.profile-title h2 {
+  margin-bottom: 0.4rem;
+}
+
+.profile-points {
+  text-align: right;
+}
+
+.next-level {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 0.45rem;
+}
+
+.stat-grid,
+.action-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.25rem;
+}
+
+.stat-box {
+  border: 1px solid color-mix(in srgb, var(--stat) 30%, transparent);
+  background: color-mix(in srgb, var(--stat) 8%, transparent);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-box span {
+  font-size: 1.45rem;
+}
+
+.stat-box strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--stat);
+  font-size: 1.65rem;
+}
+
+.stat-box small {
+  color: #64748b;
+  font-weight: 800;
+  font-size: 0.7rem;
+}
+
+.block-title {
+  font-size: 1rem;
+  margin: 1.2rem 0 0.75rem;
+}
+
+.activity-btn {
+  border: 1px solid rgba(129, 140, 248, 0.18);
+  border-radius: 1rem;
+  padding: 1rem;
+  background: rgba(99, 102, 241, 0.08);
+  color: #e2e8f0;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.activity-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(129, 140, 248, 0.4);
+}
+
+.activity-btn span {
+  font-size: 1.45rem;
+}
+
+.activity-btn strong,
+.activity-btn small {
+  display: block;
+}
+
+.activity-btn strong {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.85rem;
+}
+
+.activity-btn small {
+  color: #a5b4fc;
+  font-weight: 800;
+}
+
+.remove-btn {
+  border-color: rgba(248, 113, 113, 0.28);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.remove-btn small {
+  color: #fca5a5;
+}
+
+.remove-btn:disabled,
+.modal-remove-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.history-row:last-child {
+  border-bottom: 0;
+}
+
+.history-row span:first-child {
+  font-size: 1.3rem;
+}
+
+.history-row b {
+  color: #34d399;
+}
+
+.history-row b.negative-points {
+  color: #f87171;
+}
+
+.empty {
+  margin: 0;
+  padding: 1rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.team-group {
+  margin-bottom: 1.8rem;
+}
+
+.team-title {
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
+}
+
+.team-title span {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.team-title h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+
+.team-title small {
+  color: #64748b;
+  font-weight: 800;
+}
+
+.team-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.member-card {
+  border-radius: 1rem;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.member-card .level-pill {
+  margin-top: 0.4rem;
+}
+
+.member-card small {
+  display: block;
+  margin-top: 0.35rem;
+  color: #a5b4fc;
+}
+
+
+.member-total-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin-top: 0.45rem;
+  border: 1px solid rgba(165, 180, 252, 0.25);
+  border-radius: 999px;
+  padding: 0.32rem 0.62rem;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.1);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.member-total-counter b {
+  color: #f8fafc;
+}
+
+.total-score-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.2rem 0 1.4rem;
+  border: 1px solid color-mix(in srgb, var(--level) 38%, transparent);
+  border-radius: 1.25rem;
+  padding: 1.15rem;
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--level) 22%, transparent), transparent 18rem),
+    rgba(15, 23, 42, 0.72);
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.2);
+}
+
+.total-score-icon {
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  color: var(--level);
+  background: color-mix(in srgb, var(--level) 16%, transparent);
+  font-size: 1.5rem;
+}
+
+.total-score-main span,
+.total-score-details small {
+  display: block;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.total-score-main strong {
+  display: block;
+  margin: 0.2rem 0;
+  color: #f8fafc;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.total-score-main small {
+  color: #a5b4fc;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.total-score-details {
+  text-align: right;
+}
+
+.total-score-details strong {
+  display: block;
+  color: var(--level);
+  font-size: 1rem;
+}
+
+.total-score-details small {
+  margin-top: 0.25rem;
+  color: #94a3b8;
+}
+
+.member-card button {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  color: #c4b5fd;
+  background: rgba(99, 102, 241, 0.13);
+  cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.modal-card {
+  width: min(430px, 100%);
+  max-height: min(90vh, 720px);
+  overflow-y: auto;
+  border: 1px solid rgba(129, 140, 248, 0.32);
+  border-radius: 1.35rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #1e1b4b, #0f172a);
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.45);
+}
+
+.modal-card h2 {
+  font-size: 1.35rem;
+}
+
+.modal-actions {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.2rem 0 0.8rem;
+}
+
+.modal-actions button {
+  display: grid;
+  grid-template-columns: 2.3rem 1fr;
+  gap: 0.7rem;
+  align-items: center;
+  border: 1px solid rgba(129, 140, 248, 0.2);
+  border-radius: 0.9rem;
+  padding: 0.8rem;
+  color: #e2e8f0;
+  background: rgba(99, 102, 241, 0.08);
+  cursor: pointer;
+  text-align: left;
+}
+
+.modal-actions button span:first-child {
+  font-size: 1.4rem;
+}
+
+.modal-actions strong,
+.modal-actions small {
+  display: block;
+}
+
+.modal-actions small {
+  color: #94a3b8;
+  font-weight: 800;
+}
+
+.modal-subtitle {
+  margin: 1rem 0 0.7rem;
+  color: #fca5a5;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.modal-remove-btn {
+  border-color: rgba(248, 113, 113, 0.28) !important;
+  background: rgba(248, 113, 113, 0.08) !important;
+}
+
+.modal-remove-btn small {
+  color: #fca5a5;
+}
+
+.close-modal {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.9rem;
+  padding: 0.75rem;
+  color: #94a3b8;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.7rem;
+  transform: translateX(-50%);
+  z-index: 70;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  background: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.35);
+  font-weight: 900;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .topbar,
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filters,
+  .header-actions {
+    justify-content: flex-start;
+  }
+
+  .summary-grid,
+  .award-grid,
+  .level-grid,
+  .stat-grid,
+  .action-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rank-card {
+    grid-template-columns: auto auto 1fr;
+  }
+
+  .points {
+    grid-column: 3;
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar,
+  .tabs {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .content {
+    width: min(100% - 1rem, 1120px);
+  }
+
+  .summary-grid,
+  .award-grid,
+  .level-grid,
+  .stat-grid,
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rank-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .rank-number {
+    display: none;
+  }
+
+  .points {
+    grid-column: 2;
+  }
+
+
+
+  .total-score-card {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .total-score-details {
+    text-align: left;
+  }
+  .table-row {
+    grid-template-columns: 2rem 1fr;
+  }
+
+  .row-points {
+    grid-column: 2;
+  }
+}
+
+  </style>
+</head>
+<body>
+<main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🤖</div>
+        <div>
+          <h1>AI Academy</h1>
+          <p>Responsável: Claudia Malheiros</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="connection-status loading" id="connectionStatus">Conectando...</span>
+        <span class="semester">📅 2026/1</span>
+        <button class="ghost-btn" id="resetButton" type="button">Zerar ranking</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
+
+    <section class="content" id="appContent"></section>
+
+    <div id="modalRoot"></div>
+    <div id="toastRoot"></div>
+  </main>
+
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  doc,
+  getDoc,
+  getFirestore,
+  onSnapshot,
+  serverTimestamp,
+  setDoc,
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const TABS = [
+  ["ranking", "🏆 Ranking"],
+  ["premiacao", "🎖️ Premiação"],
+  ["pontuacao", "📊 Pontuação"],
+  ["equipe", "👥 Equipe"],
+];
+
+const TEAM = [
+  { id: 1, name: "Claudia Malheiros", avatar: "CM", category: "COLABORADOR" },
+  { id: 2, name: "Letícia Carvalho", avatar: "LC", category: "COLABORADOR" },
+  { id: 3, name: "Stefanne Vital", avatar: "SV", category: "COLABORADOR" },
+  { id: 4, name: "Deyvison Lizardo", avatar: "DL", category: "COLABORADOR" },
+  { id: 5, name: "Raphael Cavalcanti", avatar: "RC", category: "COLABORADOR" },
+  { id: 6, name: "Vinicius Souza", avatar: "VS", category: "COLABORADOR" },
+  { id: 7, name: "Luciano Cabral", avatar: "LB", category: "COLABORADOR" },
+  { id: 8, name: "Alexandre Mendonça", avatar: "AM", category: "PROFESSOR" },
+  { id: 9, name: "Codi Junior", avatar: "CJ", category: "PROFESSOR" },
+  { id: 10, name: "Lauanny", avatar: "LA", category: "APRENDIZ" },
+  { id: 11, name: "Sofia Santos", avatar: "SS", category: "APRENDIZ" },
+  { id: 12, name: "Karlos Brazão", avatar: "KB", category: "APRENDIZ" },
+  { id: 13, name: "João Lucena", avatar: "JL", category: "APRENDIZ" },
+  { id: 14, name: "Valeria Oliveira", avatar: "VO", category: "APRENDIZ" },
+  { id: 15, name: "Vinicius Anselmo", avatar: "VA", category: "ESTAGIÁRIO" },
+  { id: 16, name: "Paulo Cesar", avatar: "PC", category: "ESTAGIÁRIO" },
+  { id: 17, name: "José César", avatar: "JC", category: "ESTAGIÁRIO" },
+  { id: 18, name: "Julia Evellyn", avatar: "JE", category: "ESTAGIÁRIO" },
+  { id: 19, name: "Rodrigo D'villa", avatar: "RD", category: "ESTAGIÁRIO" },
+  { id: 24, name: "Maria Eduarda", avatar: "ME", category: "ESTAGIÁRIO" },
+  { id: 25, name: "Eleonoa Maia", avatar: "EM", category: "ESTAGIÁRIO" },
+  { id: 20, name: "Flaviana Lopes", avatar: "FL", category: "PJ" },
+  { id: 21, name: "Sara Tinoco", avatar: "ST", category: "PJ" },
+  { id: 22, name: "Alexandre Castro", avatar: "AC", category: "PJ" },
+  { id: 23, name: "Evellyn Silva", avatar: "ES", category: "PJ" },
+];
+
+const POINT_TABLE = [
+  {
+    action: "Capacitação concluída",
+    points: 10,
+    icon: "🎓",
+    category: "capacitacao",
+    field: "capacitacoes",
+    description: "Curso, treinamento, oficina ou workshop concluído.",
+  },
+  {
+    action: "Relatório entregue",
+    points: 15,
+    icon: "📄",
+    category: "relatorio",
+    field: "relatorios",
+    description: "Documento entregue registrando aprendizados e resultados.",
+  },
+  {
+    action: "Compartilhamento com o time",
+    points: 20,
+    icon: "🤝",
+    category: "compartilhamento",
+    field: "compartilhamentos",
+    description: "Apresentação, mentoria ou troca de conhecimento com a equipe.",
+  },
+  {
+    action: "Inovação implementada e testada",
+    points: 50,
+    icon: "🚀",
+    category: "inovacao",
+    field: "inovacoes",
+    description: "Solução aplicada, validada e testada na prática.",
+  },
+];
+
+const LEVELS = [
+  { name: "Iniciante", min: 0, max: 49, color: "#94a3b8", icon: "🌱" },
+  { name: "Aprendiz", min: 50, max: 149, color: "#60a5fa", icon: "⭐" },
+  { name: "Praticante", min: 150, max: 299, color: "#34d399", icon: "💡" },
+  { name: "Especialista", min: 300, max: 499, color: "#fbbf24", icon: "🏆" },
+  { name: "Inovador", min: 500, max: Infinity, color: "#f472b6", icon: "🚀" },
+];
+
+const CAT_COLORS = {
+  TODOS: "#818cf8",
+  COLABORADOR: "#818cf8",
+  PROFESSOR: "#f59e0b",
+  APRENDIZ: "#34d399",
+  ESTAGIÁRIO: "#60a5fa",
+  PJ: "#f472b6",
+};
+
+const CATEGORIES = ["TODOS", "COLABORADOR", "PROFESSOR", "APRENDIZ", "ESTAGIÁRIO", "PJ"];
+const TEAM_ACCESS_PASSWORD = "Cl@udiaB@$$";
+const STORAGE_KEY = "ai-academy-ranking-v1";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDq8uPJYn7Yo-qHKidLH0CTTWTYSQxjiNg",
+  authDomain: "makers-a4396.firebaseapp.com",
+  projectId: "makers-a4396",
+  storageBucket: "makers-a4396.firebasestorage.app",
+  messagingSenderId: "742009137390",
+  appId: "1:742009137390:web:8a75f076163b8b60472bff",
+  measurementId: "G-LRGQEVK16B",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const rankingDocRef = doc(db, "aiAcademy", "ranking2026_1");
+
+const state = {
+  collaborators: loadLocalData(),
+  tab: "ranking",
+  filterCategory: "TODOS",
+  selectedId: null,
+  modalUserId: null,
+  toastTimer: null,
+  isTeamUnlocked: false,
+  connectionStatus: "loading",
+};
+
+const tabsEl = document.getElementById("tabs");
+const contentEl = document.getElementById("appContent");
+const modalRoot = document.getElementById("modalRoot");
+const toastRoot = document.getElementById("toastRoot");
+const resetButton = document.getElementById("resetButton");
+const connectionStatusEl = document.getElementById("connectionStatus");
+
+resetButton.addEventListener("click", resetData);
+
+startFirebaseSync();
+render();
+
+async function startFirebaseSync() {
+  try {
+    const snapshot = await getDoc(rankingDocRef);
+
+    if (!snapshot.exists()) {
+      await saveToFirestore(createInitialData());
+    }
+
+    onSnapshot(
+      rankingDocRef,
+      (docSnapshot) => {
+        if (!docSnapshot.exists()) {
+          saveToFirestore(createInitialData());
+          return;
+        }
+
+        const data = docSnapshot.data();
+        const sanitized = sanitizeCollaborators(data.collaborators);
+        state.collaborators = sanitized;
+        state.connectionStatus = "online";
+        saveLocalData(sanitized);
+        render();
+      },
+      (error) => {
+        console.error("Erro ao conectar no Firebase:", error);
+        state.connectionStatus = "offline";
+        showToast("Não foi possível conectar ao Firebase. Verifique as regras do Firestore.", "#f87171");
+        render();
+      }
+    );
+  } catch (error) {
+    console.error("Erro ao iniciar Firebase:", error);
+    state.connectionStatus = "offline";
+    showToast("Firebase não conectado. Usando dados locais temporariamente.", "#f87171");
+    render();
+  }
+}
+
+function createInitialData() {
+  return TEAM.map((member) => ({
+    ...member,
+    capacitacoes: 0,
+    relatorios: 0,
+    compartilhamentos: 0,
+    inovacoes: 0,
+    totalPoints: 0,
+    history: [],
+  }));
+}
+
+function loadLocalData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? sanitizeCollaborators(JSON.parse(saved)) : createInitialData();
+  } catch {
+    return createInitialData();
+  }
+}
+
+function saveLocalData(collaborators) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collaborators));
+}
+
+function toSafeNumber(value) {
+  const numberValue = Number(value);
+  return Number.isFinite(numberValue) && numberValue > 0 ? numberValue : 0;
+}
+
+
+function calculateMemberTotal(member) {
+  return POINT_TABLE.reduce((total, rule) => {
+    return total + toSafeNumber(member[rule.field]) * rule.points;
+  }, 0);
+}
+
+function sanitizeHistory(history) {
+  if (!Array.isArray(history)) return [];
+
+  return history
+    .filter((item) => item && typeof item === "object")
+    .map((item) => ({
+      action: String(item.action || "Atividade registrada"),
+      points: Number(item.points) || 0,
+      icon: String(item.icon || "✅"),
+      date: String(item.date || "--/--/----"),
+    }));
+}
+
+function sanitizeCollaborators(value) {
+  if (!Array.isArray(value)) return createInitialData();
+
+  return TEAM.map((teamMember) => {
+    const found = value.find((item) => Number(item?.id) === teamMember.id) || {};
+    const capacitacoes = toSafeNumber(found.capacitacoes);
+    const relatorios = toSafeNumber(found.relatorios);
+    const compartilhamentos = toSafeNumber(found.compartilhamentos);
+    const inovacoes = toSafeNumber(found.inovacoes);
+
+    return {
+      ...teamMember,
+      capacitacoes,
+      relatorios,
+      compartilhamentos,
+      inovacoes,
+      totalPoints: calculateMemberTotal({
+        capacitacoes,
+        relatorios,
+        compartilhamentos,
+        inovacoes,
+      }),
+      history: sanitizeHistory(found.history),
+    };
+  });
+}
+
+async function saveToFirestore(collaborators) {
+  await setDoc(
+    rankingDocRef,
+    {
+      collaborators,
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
+}
+
+async function updateCollaborators(nextCollaborators) {
+  state.collaborators = sanitizeCollaborators(nextCollaborators);
+  saveLocalData(state.collaborators);
+  render();
+
+  try {
+    await saveToFirestore(state.collaborators);
+    state.connectionStatus = "online";
+  } catch (error) {
+    console.error("Erro ao salvar no Firebase:", error);
+    state.connectionStatus = "offline";
+    showToast("Erro ao salvar no Firebase. Verifique as regras do Firestore.", "#f87171");
+    render();
+  }
+}
+
+function getLevel(points) {
+  return LEVELS.find((level) => points >= level.min && points <= level.max) || LEVELS[0];
+}
+
+function getLevelProgress(points) {
+  const level = getLevel(points);
+  if (level.max === Infinity) return 100;
+  return Math.min(100, Math.round(((points - level.min) / (level.max - level.min)) * 100));
+}
+
+function getNextLevel(points) {
+  const current = getLevel(points);
+  const index = LEVELS.findIndex((level) => level.name === current.name);
+  return LEVELS[index + 1] || null;
+}
+
+function rankIcon(index) {
+  if (index === 0) return "🥇";
+  if (index === 1) return "🥈";
+  if (index === 2) return "🥉";
+  return `${index + 1}º`;
+}
+
+function bestBy(collaborators, field) {
+  return [...collaborators].sort((a, b) => b[field] - a[field])[0] || createInitialData()[0];
+}
+
+function getSortedCollaborators() {
+  return [...state.collaborators].sort((a, b) => b.totalPoints - a.totalPoints);
+}
+
+function getFilteredSortedCollaborators() {
+  const sorted = getSortedCollaborators();
+  if (state.filterCategory === "TODOS") return sorted;
+  return sorted.filter((member) => member.category === state.filterCategory);
+}
+
+function getSelectedUser() {
+  return state.collaborators.find((member) => member.id === state.selectedId) || null;
+}
+
+function getModalUser() {
+  return state.collaborators.find((member) => member.id === state.modalUserId) || null;
+}
+
+function getStats() {
+  const totalPoints = state.collaborators.reduce((acc, member) => acc + member.totalPoints, 0);
+  const totalActivities = state.collaborators.reduce((acc, member) => acc + member.history.length, 0);
+
+  return {
+    totalPoints,
+    totalActivities,
+    mostCapacitated: bestBy(state.collaborators, "capacitacoes"),
+    mostShared: bestBy(state.collaborators, "compartilhamentos"),
+    mostInnovative: bestBy(state.collaborators, "inovacoes"),
+  };
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function showToast(message, color = "#34d399") {
+  window.clearTimeout(state.toastTimer);
+  toastRoot.innerHTML = `<div class="toast" style="border-color:${color};color:${color}">${escapeHtml(message)}</div>`;
+  state.toastTimer = window.setTimeout(() => {
+    toastRoot.innerHTML = "";
+  }, 2600);
+}
+
+function requestTeamAccess() {
+  if (state.isTeamUnlocked) return true;
+
+  const password = window.prompt("Informe a senha de acesso da Equipe:");
+
+  if (password === null) return false;
+
+  if (password === TEAM_ACCESS_PASSWORD) {
+    state.isTeamUnlocked = true;
+    showToast("Acesso à Equipe liberado.");
+    return true;
+  }
+
+  showToast("Senha incorreta. Acesso negado.", "#f87171");
+  return false;
+}
+
+function handleTabClick(tabKey) {
+  if (tabKey === "equipe" && !requestTeamAccess()) return;
+  state.tab = tabKey;
+  state.selectedId = null;
+  render();
+}
+
+function openTeamProfile(id) {
+  if (!requestTeamAccess()) return;
+  state.selectedId = id;
+  state.tab = "equipe";
+  render();
+}
+
+function addPoints(userId, pointCategory) {
+  const rule = POINT_TABLE.find((item) => item.category === pointCategory);
+  const collaborator = state.collaborators.find((member) => member.id === userId);
+
+  if (!rule || !collaborator) return;
+
+  const date = new Date().toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
+  const updated = state.collaborators.map((member) => {
+    if (member.id !== userId) return member;
+
+    return {
+      ...member,
+      [rule.field]: member[rule.field] + 1,
+      totalPoints: calculateMemberTotal({
+        ...member,
+        [rule.field]: member[rule.field] + 1,
+      }),
+      history: [
+        {
+          action: rule.action,
+          points: rule.points,
+          icon: rule.icon,
+          date,
+        },
+        ...member.history,
+      ],
+    };
+  });
+
+  state.modalUserId = null;
+  updateCollaborators(updated);
+  showToast(`+${rule.points} pontos para ${collaborator.name}! ${rule.icon}`);
+}
+
+function removePoints(userId, pointCategory) {
+  const rule = POINT_TABLE.find((item) => item.category === pointCategory);
+  const collaborator = state.collaborators.find((member) => member.id === userId);
+
+  if (!rule || !collaborator) return;
+
+  if (collaborator[rule.field] <= 0) {
+    showToast(`${collaborator.name} não possui "${rule.action}" para remover.`, "#f87171");
+    return;
+  }
+
+  const date = new Date().toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
+  const updated = state.collaborators.map((member) => {
+    if (member.id !== userId) return member;
+
+    return {
+      ...member,
+      [rule.field]: Math.max(0, member[rule.field] - 1),
+      totalPoints: calculateMemberTotal({
+        ...member,
+        [rule.field]: Math.max(0, member[rule.field] - 1),
+      }),
+      history: [
+        {
+          action: `Correção ADM: ${rule.action} removida`,
+          points: -rule.points,
+          icon: "↩️",
+          date,
+        },
+        ...member.history,
+      ],
+    };
+  });
+
+  state.modalUserId = null;
+  updateCollaborators(updated);
+  showToast(`-${rule.points} pontos removidos de ${collaborator.name}.`, "#f87171");
+}
+
+function resetData() {
+  if (!requestTeamAccess()) return;
+
+  const confirmed = window.confirm("Deseja zerar todas as pontuações e históricos?");
+  if (!confirmed) return;
+
+  state.selectedId = null;
+  state.modalUserId = null;
+  updateCollaborators(createInitialData());
+  showToast("Ranking reiniciado com sucesso.", "#fbbf24");
+}
+
+function render() {
+  renderConnectionStatus();
+  renderTabs();
+  renderContent();
+  renderModal();
+  bindEvents();
+}
+
+function renderConnectionStatus() {
+  const labels = {
+    loading: "Conectando...",
+    online: "Firebase online",
+    offline: "Firebase offline",
+  };
+
+  connectionStatusEl.textContent = labels[state.connectionStatus] || labels.loading;
+  connectionStatusEl.className = `connection-status ${state.connectionStatus}`;
+}
+
+function renderTabs() {
+  tabsEl.innerHTML = TABS.map(
+    ([key, label]) => `
+      <button class="${state.tab === key ? "tab active" : "tab"}" data-tab="${key}" type="button">
+        ${label}
+      </button>
+    `
+  ).join("");
+}
+
+function renderContent() {
+  if (state.tab === "ranking") {
+    contentEl.innerHTML = renderRankingTab();
+    return;
+  }
+
+  if (state.tab === "premiacao") {
+    contentEl.innerHTML = renderAwardsTab();
+    return;
+  }
+
+  if (state.tab === "pontuacao") {
+    contentEl.innerHTML = renderPointsTab();
+    return;
+  }
+
+  contentEl.innerHTML = renderTeamTab();
+}
+
+function renderRankingTab() {
+  const collaborators = getFilteredSortedCollaborators();
+
+  return `
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Classificação geral</p>
+        <h2>Ranking de capacitação — 2026/1</h2>
+      </div>
+
+      <div class="filters">
+        ${CATEGORIES.map(
+          (category) => `
+            <button
+              class="${state.filterCategory === category ? "filter active" : "filter"}"
+              style="--cat:${CAT_COLORS[category]}"
+              data-filter="${category}"
+              type="button"
+            >
+              ${category}
+            </button>
+          `
+        ).join("")}
+      </div>
+    </div>
+
+    <div class="ranking-list">
+      ${collaborators.map((member, index) => renderRankCard(member, index)).join("")}
+    </div>
+  `;
+}
+
+function renderRankCard(member, index) {
+  const level = getLevel(member.totalPoints);
+  const progress = getLevelProgress(member.totalPoints);
+
+  return `
+    <button class="rank-card top-${index + 1}" data-open-profile="${member.id}" type="button">
+      <span class="rank-number">${rankIcon(index)}</span>
+      ${renderAvatar(member, level)}
+
+      <span class="rank-info">
+        <strong>${escapeHtml(member.name)}</strong>
+        <span class="line">
+          ${renderCategoryPill(member.category)}
+          ${renderLevelPill(level)}
+        </span>
+        ${renderProgressBar(progress, level.color)}
+      </span>
+
+      <span class="points">
+        <strong>${member.totalPoints}</strong>
+        <small>total pts</small>
+      </span>
+    </button>
+  `;
+}
+
+function renderAwardsTab() {
+  const stats = getStats();
+  const awards = [
+    {
+      title: "Mais Capacitado",
+      icon: "🎓",
+      user: stats.mostCapacitated,
+      metric: `${stats.mostCapacitated.capacitacoes} capacitações`,
+      color: "#fbbf24",
+    },
+    {
+      title: "Maior Compartilhador",
+      icon: "🤝",
+      user: stats.mostShared,
+      metric: `${stats.mostShared.compartilhamentos} compartilhamentos`,
+      color: "#34d399",
+    },
+    {
+      title: "Inovação na Prática",
+      icon: "🚀",
+      user: stats.mostInnovative,
+      metric: `${stats.mostInnovative.inovacoes} inovação(ões)`,
+      color: "#f472b6",
+    },
+  ];
+
+  return `
+    <div class="section-head simple">
+      <div>
+        <p class="eyebrow">Destaques</p>
+        <h2>Premiações do semestre</h2>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      ${renderInfoCard("⭐", "Pontos acumulados", stats.totalPoints)}
+      ${renderInfoCard("✅", "Atividades registradas", stats.totalActivities)}
+      ${renderInfoCard("👥", "Participantes", TEAM.length)}
+    </div>
+
+    <div class="award-grid">
+      ${awards
+        .map(
+          (award) => `
+            <article class="award-card" style="--award:${award.color}">
+              <span class="award-glow"></span>
+              <div class="award-icon">${award.icon}</div>
+              <p>${award.title}</p>
+              <h3>${escapeHtml(award.user.name)}</h3>
+              <strong>${escapeHtml(award.metric)}</strong>
+            </article>
+          `
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function renderPointsTab() {
+  return `
+    <div class="section-head simple">
+      <div>
+        <p class="eyebrow">Regras</p>
+        <h2>Sistema de pontuação</h2>
+      </div>
+    </div>
+
+    <div class="table-card">
+      ${POINT_TABLE.map(
+        (rule) => `
+          <div class="table-row">
+            <span class="row-icon">${rule.icon}</span>
+            <span class="row-main">
+              <strong>${escapeHtml(rule.action)}</strong>
+              <small>${escapeHtml(rule.description)}</small>
+            </span>
+            <strong class="row-points">+${rule.points}</strong>
+          </div>
+        `
+      ).join("")}
+    </div>
+
+    <div class="section-head simple spacing-top">
+      <div>
+        <p class="eyebrow">Evolução</p>
+        <h2>Níveis de progresso</h2>
+      </div>
+    </div>
+
+    <div class="level-grid">
+      ${LEVELS.map(
+        (level) => `
+          <article class="level-card" style="--level:${level.color}">
+            <span>${level.icon}</span>
+            <strong>${level.name}</strong>
+            <small>${level.max === Infinity ? `${level.min}+ pts` : `${level.min}–${level.max} pts`}</small>
+          </article>
+        `
+      ).join("")}
+    </div>
+  `;
+}
+
+function renderTeamTab() {
+  const selectedUser = getSelectedUser();
+
+  if (selectedUser) {
+    return renderProfile(selectedUser);
+  }
+
+  return `
+    <div class="section-head simple">
+      <div>
+        <p class="eyebrow">Participantes</p>
+        <h2>Equipe AI Academy</h2>
+      </div>
+    </div>
+
+    ${CATEGORIES.filter((category) => category !== "TODOS")
+      .map((category) => {
+        const members = state.collaborators.filter((member) => member.category === category);
+
+        return `
+          <section class="team-group">
+            <div class="team-title">
+              <span style="background-color:${CAT_COLORS[category]}"></span>
+              <h3>${category}</h3>
+              <small>${members.length} pessoa(s)</small>
+            </div>
+
+            <div class="team-grid">
+              ${members.map((member) => renderMemberCard(member)).join("")}
+            </div>
+          </section>
+        `;
+      })
+      .join("")}
+  `;
+}
+
+
+function renderTotalScoreCounter(member, level) {
+  const nextLevel = getNextLevel(member.totalPoints);
+  const pointsToNextLevel = nextLevel ? Math.max(0, nextLevel.min - member.totalPoints) : 0;
+
+  return `
+    <section class="total-score-card" style="--level:${level.color}" aria-label="Contador de pontuação total de ${escapeHtml(member.name)}">
+      <div class="total-score-icon">⭐</div>
+      <div class="total-score-main">
+        <span>Contador de pontuação total</span>
+        <strong>${member.totalPoints}</strong>
+        <small>pontos acumulados por ${escapeHtml(member.name)}</small>
+      </div>
+      <div class="total-score-details">
+        <strong>${level.icon} ${level.name}</strong>
+        <small>${nextLevel ? `${pointsToNextLevel} pts para ${nextLevel.name}` : "Nível máximo alcançado"}</small>
+      </div>
+    </section>
+  `;
+}
+
+function renderProfile(selectedUser) {
+  const level = getLevel(selectedUser.totalPoints);
+  const progress = getLevelProgress(selectedUser.totalPoints);
+  const nextLevel = getNextLevel(selectedUser.totalPoints);
+
+  return `
+    <button class="back-btn" id="backToTeam" type="button">← Voltar para equipe</button>
+
+    <article class="profile-card">
+      <div class="profile-head">
+        ${renderAvatar(selectedUser, level, true)}
+        <div class="profile-title">
+          <h2>${escapeHtml(selectedUser.name)}</h2>
+          <div class="line">
+            ${renderCategoryPill(selectedUser.category)}
+            ${renderLevelPill(level)}
+          </div>
+        </div>
+        <div class="profile-points">
+          <strong>${selectedUser.totalPoints}</strong>
+          <small>pontos</small>
+        </div>
+      </div>
+
+      <div class="next-level">
+        <span>Próximo nível: ${nextLevel ? nextLevel.name : "nível máximo"}</span>
+        <strong style="color:${level.color}">${progress}%</strong>
+      </div>
+      ${renderProgressBar(progress, level.color)}
+
+      <div class="stat-grid">
+        ${renderStatBox("⭐", "Pontuação total", selectedUser.totalPoints, "#a5b4fc")}
+        ${renderStatBox("🎓", "Capacitações", selectedUser.capacitacoes, "#60a5fa")}
+        ${renderStatBox("📄", "Relatórios", selectedUser.relatorios, "#34d399")}
+        ${renderStatBox("🤝", "Compartilhamentos", selectedUser.compartilhamentos, "#fbbf24")}
+        ${renderStatBox("🚀", "Inovações", selectedUser.inovacoes, "#f472b6")}
+      </div>
+    </article>
+
+    <h3 class="block-title">Registrar atividade</h3>
+    <div class="action-grid">
+      ${POINT_TABLE.map(
+        (rule) => `
+          <button class="activity-btn" data-add-points="${selectedUser.id}" data-category="${rule.category}" type="button">
+            <span>${rule.icon}</span>
+            <strong>${escapeHtml(rule.action)}</strong>
+            <small>+${rule.points} pontos</small>
+          </button>
+        `
+      ).join("")}
+    </div>
+
+    ${renderTotalScoreCounter(selectedUser, level)}
+
+    <h3 class="block-title">Correção ADM — retirar pontos</h3>
+    <div class="action-grid">
+      ${POINT_TABLE.map(
+        (rule) => `
+          <button
+            class="activity-btn remove-btn"
+            data-remove-points="${selectedUser.id}"
+            data-category="${rule.category}"
+            type="button"
+            ${selectedUser[rule.field] <= 0 ? "disabled" : ""}
+          >
+            <span>↩️</span>
+            <strong>Remover ${escapeHtml(rule.action.toLowerCase())}</strong>
+            <small>-${rule.points} pontos</small>
+          </button>
+        `
+      ).join("")}
+    </div>
+
+    <h3 class="block-title">Histórico</h3>
+    <div class="history-card">
+      ${renderHistory(selectedUser)}
+    </div>
+  `;
+}
+
+function renderMemberCard(member) {
+  const level = getLevel(member.totalPoints);
+
+  return `
+    <article class="member-card" data-select-user="${member.id}">
+      ${renderAvatar(member, level)}
+      <div>
+        <strong>${escapeHtml(member.name)}</strong>
+        ${renderLevelPill(level)}
+        <span class="member-total-counter">⭐ Total: <b>${member.totalPoints}</b> pts</span>
+      </div>
+      <button aria-label="Registrar atividade para ${escapeHtml(member.name)}" data-open-modal="${member.id}" type="button">+</button>
+    </article>
+  `;
+}
+
+function renderModal() {
+  const user = getModalUser();
+
+  if (!user) {
+    modalRoot.innerHTML = "";
+    return;
+  }
+
+  modalRoot.innerHTML = `
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-card" id="modalCard">
+        <h2>Registrar atividade</h2>
+        <p>
+          Para: <strong>${escapeHtml(user.name)}</strong> ${renderCategoryPill(user.category)}
+        </p>
+        <span class="member-total-counter">⭐ Pontuação total: <b>${user.totalPoints}</b> pts</span>
+
+        <div class="modal-actions">
+          ${POINT_TABLE.map(
+            (rule) => `
+              <button data-add-points="${user.id}" data-category="${rule.category}" type="button">
+                <span>${rule.icon}</span>
+                <span>
+                  <strong>${escapeHtml(rule.action)}</strong>
+                  <small>+${rule.points} pontos</small>
+                </span>
+              </button>
+            `
+          ).join("")}
+        </div>
+
+        <h3 class="modal-subtitle">Correção ADM</h3>
+
+        <div class="modal-actions">
+          ${POINT_TABLE.map(
+            (rule) => `
+              <button
+                class="modal-remove-btn"
+                data-remove-points="${user.id}"
+                data-category="${rule.category}"
+                type="button"
+                ${user[rule.field] <= 0 ? "disabled" : ""}
+              >
+                <span>↩️</span>
+                <span>
+                  <strong>Remover ${escapeHtml(rule.action.toLowerCase())}</strong>
+                  <small>-${rule.points} pontos</small>
+                </span>
+              </button>
+            `
+          ).join("")}
+        </div>
+
+        <button class="close-modal" id="closeModal" type="button">Cancelar</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderHistory(selectedUser) {
+  if (selectedUser.history.length === 0) {
+    return `<p class="empty">Nenhuma atividade registrada ainda.</p>`;
+  }
+
+  return selectedUser.history
+    .slice(0, 12)
+    .map(
+      (item) => `
+        <div class="history-row">
+          <span>${escapeHtml(item.icon)}</span>
+          <span>
+            <strong>${escapeHtml(item.action)}</strong>
+            <small>${escapeHtml(item.date)}</small>
+          </span>
+          <b class="${item.points < 0 ? "negative-points" : ""}">${item.points > 0 ? `+${item.points}` : item.points}</b>
+        </div>
+      `
+    )
+    .join("");
+}
+
+function renderAvatar(member, level, large = false) {
+  return `
+    <span class="${large ? "avatar large" : "avatar"}" style="border-color:${level.color};color:${level.color}">
+      ${escapeHtml(member.avatar)}
+    </span>
+  `;
+}
+
+function renderCategoryPill(category) {
+  return `<span class="category-pill" style="--cat:${CAT_COLORS[category] || "#818cf8"}">${escapeHtml(category)}</span>`;
+}
+
+function renderLevelPill(level) {
+  return `<span class="level-pill" style="--level:${level.color}">${level.icon} ${level.name}</span>`;
+}
+
+function renderProgressBar(progress, color) {
+  return `
+    <div class="progress">
+      <span style="width:${progress}%;background:${color};box-shadow:0 0 16px ${color}"></span>
+    </div>
+  `;
+}
+
+function renderInfoCard(icon, label, value) {
+  return `
+    <article class="info-card">
+      <span>${icon}</span>
+      <strong>${value}</strong>
+      <small>${escapeHtml(label)}</small>
+    </article>
+  `;
+}
+
+function renderStatBox(icon, label, value, color) {
+  return `
+    <article class="stat-box" style="--stat:${color}">
+      <span>${icon}</span>
+      <strong>${value}</strong>
+      <small>${escapeHtml(label)}</small>
+    </article>
+  `;
+}
+
+function bindEvents() {
+  document.querySelectorAll("[data-tab]").forEach((button) => {
+    button.addEventListener("click", () => handleTabClick(button.dataset.tab));
+  });
+
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.filterCategory = button.dataset.filter;
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-open-profile]").forEach((button) => {
+    button.addEventListener("click", () => openTeamProfile(Number(button.dataset.openProfile)));
+  });
+
+  document.querySelectorAll("[data-select-user]").forEach((card) => {
+    card.addEventListener("click", () => {
+      state.selectedId = Number(card.dataset.selectUser);
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-open-modal]").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      state.modalUserId = Number(button.dataset.openModal);
+      render();
+    });
+  });
+
+  document.querySelectorAll("[data-add-points]").forEach((button) => {
+    button.addEventListener("click", () => {
+      addPoints(Number(button.dataset.addPoints), button.dataset.category);
+    });
+  });
+
+  document.querySelectorAll("[data-remove-points]").forEach((button) => {
+    button.addEventListener("click", () => {
+      removePoints(Number(button.dataset.removePoints), button.dataset.category);
+    });
+  });
+
+  const backToTeam = document.getElementById("backToTeam");
+  if (backToTeam) {
+    backToTeam.addEventListener("click", () => {
+      state.selectedId = null;
+      render();
+    });
+  }
+
+  const closeModal = document.getElementById("closeModal");
+  if (closeModal) {
+    closeModal.addEventListener("click", () => {
+      state.modalUserId = null;
+      render();
+    });
+  }
+
+  const modalOverlay = document.getElementById("modalOverlay");
+  const modalCard = document.getElementById("modalCard");
+
+  if (modalOverlay && modalCard) {
+    modalOverlay.addEventListener("click", () => {
+      state.modalUserId = null;
+      render();
+    });
+
+    modalCard.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
+  }
+}
+
+  </script>
+</body>
+</html>
